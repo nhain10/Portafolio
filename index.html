@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhain Cardona · Portafolio de Analítica de Datos</title>
+<meta name="description" content="Portafolio de dashboards en Power BI, proyectos en Excel y certificaciones de analítica de datos de Nhain Cardona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A; --navy-2:#132C4F; --ink:#1B2430; --slate:#5A6575; --line:#E3E6EB;
+  --paper:#F6F7F9; --white:#FFFFFF; --gold:#B08D57; --gold-soft:#F3ECE0;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.97);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{color:#fff;text-decoration:none;font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.2px}
+.brand span{color:var(--gold)}
+nav ul{list-style:none;display:flex;gap:30px}
+nav ul a{color:#C9D2DE;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.3px}
+nav ul a:hover{color:#fff}
+
+/* Hero */
+header.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:96px 0 84px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border:1px solid rgba(176,141,87,.25);border-radius:50%}
+header.hero::before{content:"";position:absolute;right:-40px;top:-40px;width:300px;height:300px;border:1px solid rgba(176,141,87,.18);border-radius:50%}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,5.2vw,58px);line-height:1.1;margin:16px 0 18px;max-width:760px}
+.hero p.lead{font-size:18px;color:#C9D2DE;max-width:640px}
+.cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:4px;font-size:14px;font-weight:600;text-decoration:none;letter-spacing:.3px;transition:.15s}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#9A7a48}
+.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+
+/* KPI strip */
+.kpis{background:var(--white);border-bottom:1px solid var(--line)}
+.kpis .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.kpi{padding:30px 24px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:none;padding-left:0}
+.kpi .v{font-family:var(--serif);font-size:38px;font-weight:600;color:var(--navy);line-height:1}
+.kpi .l{margin-top:8px;font-size:13px;color:var(--slate);font-weight:500}
+
+/* Sections */
+section{padding:88px 0}
+section.alt{background:var(--paper)}
+.sec-head{margin-bottom:44px;max-width:720px}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:34px;color:var(--navy);margin-top:10px;line-height:1.2}
+.sec-head p{margin-top:12px;color:var(--slate)}
+
+/* Featured project */
+.feature{background:var(--white);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden}
+.feature .body{padding:40px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);padding:4px 10px;border-radius:3px}
+.feature h3{font-family:var(--serif);font-size:28px;color:var(--navy);margin:14px 0 10px;font-weight:600}
+.feature p{color:var(--slate)}
+.pages{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.pages span{font-size:12.5px;border:1px solid var(--line);padding:5px 10px;border-radius:3px;color:var(--ink);background:var(--paper)}
+.insights{background:var(--navy);color:#fff;padding:40px}
+.insights h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:22px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12)}
+.mini .v{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.1}
+.mini .l{font-size:12px;color:#AEB9C8;margin-top:4px}
+.insights ul{list-style:none}
+.insights li{font-size:14.5px;color:#DCE3EC;padding-left:18px;position:relative;margin-bottom:12px}
+.insights li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--gold);border-radius:1px}
+.stack{margin-top:22px;font-size:13px;color:var(--slate)}
+.stack b{color:var(--ink);font-weight:600}
+.dl{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-line{border:1px solid var(--line);color:var(--navy)}
+.btn-line:hover{border-color:var(--navy)}
+
+/* Project grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;transition:.18s}
+.card:hover{border-color:#C7CDD6;box-shadow:0 10px 28px -16px rgba(11,31,58,.35);transform:translateY(-2px)}
+.card .code{font-size:12px;font-weight:600;color:var(--gold);letter-spacing:1.2px}
+.card h3{font-family:var(--serif);font-size:20px;color:var(--navy);margin:8px 0 10px;line-height:1.3;font-weight:600}
+.card p{font-size:14.5px;color:var(--slate);flex:1}
+.card .meta{margin-top:16px;font-size:12.5px;color:var(--slate);border-top:1px solid var(--line);padding-top:14px}
+.card a.more{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:none}
+.card a.more:hover{color:var(--gold)}
+.subhead{font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--slate);margin-top:56px}
+.subhead:first-of-type{margin-top:48px}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:6px;background:var(--white)}
+.skill{padding:30px 26px;border-left:1px solid var(--line)}
+.skill:first-child{border-left:none}
+.skill .n{font-family:var(--serif);font-size:15px;color:var(--gold);font-weight:600}
+.skill h3{font-size:17px;color:var(--navy);margin:8px 0;font-weight:600}
+.skill p{font-size:14px;color:var(--slate)}
+
+/* Certificates */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cert{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;transition:.18s;display:block}
+.cert:hover{box-shadow:0 10px 28px -16px rgba(11,31,58,.35);transform:translateY(-2px)}
+.cert img{width:100%;display:block;aspect-ratio:750/433;object-fit:cover;border-bottom:1px solid var(--line)}
+.cert .info{padding:16px 18px}
+.cert h3{font-size:15.5px;color:var(--navy);font-weight:600}
+.cert .d{font-size:12.5px;color:var(--slate);margin-top:3px}
+
+/* Timeline */
+.timeline{position:relative;margin-top:8px}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line)}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+.tl>div{padding-top:30px;position:relative}
+.tl>div::before{content:"";position:absolute;top:4px;left:0;width:11px;height:11px;border-radius:50%;background:var(--white);border:2px solid var(--gold)}
+.tl .y{font-size:12px;font-weight:600;color:var(--gold);letter-spacing:1px}
+.tl h4{font-size:15px;color:var(--navy);margin:4px 0}
+.tl p{font-size:13.5px;color:var(--slate)}
+
+footer{background:var(--navy);color:#AEB9C8;padding:40px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font-family:var(--serif);font-weight:600;font-size:16px}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .kpis .wrap{grid-template-columns:repeat(2,1fr)}
+  .kpi{border-left:none;padding-left:0}
+  .feature{grid-template-columns:1fr}
+  .grid,.certs{grid-template-columns:1fr 1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .skill{border-left:none;border-top:1px solid var(--line)}
+  .tl{grid-template-columns:1fr 1fr}
+  .timeline::before{display:none}
+}
+@media (max-width:600px){
+  .grid,.certs,.skills{grid-template-columns:1fr}
+  .feature .body,.insights{padding:28px}
+  section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Nhain Cardona<span>.</span></a>
+    <ul>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#competencias">Competencias</a></li>
+      <li><a href="#certificaciones">Certificaciones</a></li>
+      <li><a href="#trayectoria">Trayectoria</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Portafolio · Analítica de datos</div>
+    <h1>Convierto datos operativos y comerciales en decisiones claras.</h1>
+    <p class="lead">Dashboards en Power BI y modelos en Excel: limpieza con Power Query, modelado en estrella, medidas DAX y reportes ejecutivos con hallazgos accionables.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#proyectos">Ver proyectos</a>
+      <a class="btn btn-ghost" href="#certificaciones">Certificaciones</a>
+    </div>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="wrap">
+    <div class="kpi"><div class="v">7</div><div class="l">Dashboards en Power BI</div></div>
+    <div class="kpi"><div class="v">2</div><div class="l">Proyectos en Excel</div></div>
+    <div class="kpi"><div class="v">6</div><div class="l">Certificaciones DataCamp</div></div>
+    <div class="kpi"><div class="v">20 h</div><div class="l">De formación certificada</div></div>
+  </div>
+</div>
+
+<section id="proyectos" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Proyectos</div>
+      <h2>Casos de análisis</h2>
+      <p>Proyectos desarrollados en el curso IIN2002 Analítica y Power BI (USFQ), desde la limpieza de datos hasta el informe ejecutivo.</p>
+    </div>
+
+    <article class="feature">
+      <div class="body">
+        <span class="tag">Proyecto destacado · D7</span>
+        <h3>Bicicletas Patito: desempeño comercial</h3>
+        <p>Informe ejecutivo de ventas de una cadena de bicicletas: ingresos, utilidad, clientes, territorios y devoluciones. Incluye una página de simulación What-If que mide cómo cambiaría la utilidad si se ajustan los precios.</p>
+        <div class="pages">
+          <span>Executive Overview</span><span>Customer Analysis</span><span>Product Analysis</span><span>Geographic &amp; Returns</span><span>Escenarios de Precio</span>
+        </div>
+        <div class="stack"><b>Técnicas:</b> modelo estrella (Sales, Returns, Calendar, Customer, Product, Territory) · DAX con TOTALYTD, SAMEPERIODLASTYEAR y HASONEVALUE · parámetro What-If · tooltips de página · marcadores y navegación.</div>
+        <div class="stack"><b>Contexto:</b> proyecto final grupal, con Felipe Suquillo y Julián Cazar. Esta es mi versión del informe.</div>
+        <div class="dl">
+          <a class="btn btn-navy" href="proyectos/powerbi/D7-Bicicletas-Patito-NCardona.pbix" download>Descargar .pbix</a>
+        </div>
+      </div>
+      <aside class="insights">
+        <h4>Resultados clave</h4>
+        <div class="mini">
+          <div><div class="v">$27,6 M</div><div class="l">Ingresos totales</div></div>
+          <div><div class="v">41,9 %</div><div class="l">Margen bruto</div></div>
+          <div><div class="v">~17 mil</div><div class="l">Clientes activos</div></div>
+          <div><div class="v">2,08 %</div><div class="l">Tasa de devolución</div></div>
+        </div>
+        <ul>
+          <li>Bikes genera cerca del 95 % de los ingresos.</li>
+          <li>Los clientes de 50 a 69 años concentran cerca del 68 % de los ingresos.</li>
+          <li>Los clientes de ingresos medios ($40k–$100k) aportan aproximadamente la mitad de las ventas.</li>
+          <li>Un aumento de precios del 10 % elevaría la utilidad en unos $2,76 M y el margen a cerca del 47 %, si las unidades vendidas se mantienen.</li>
+        </ul>
+      </aside>
+    </article>
+
+    <div class="subhead">Metalúrgica Andina S.A.: serie de producción y calidad</div>
+    <div class="grid">
+      <div class="card">
+        <div class="code">D1 · 6 MESES</div>
+        <h3>Pedidos y entregas</h3>
+        <p>Seguimiento del cumplimiento de entregas: pedidos a tiempo, atrasados y pendientes, días de desvío e ingreso y margen por ciudad de destino y categoría.</p>
+        <div class="meta">Tarjetas KPI · gráficos de barras · segmentadores de fecha y ciudad</div>
+        <a class="more" href="proyectos/powerbi/D1-MA-Pedidos-y-Entregas-6M-NCardona.pbix" download>Descargar .pbix →</a>
+      </div>
+      <div class="card">
+        <div class="code">D2 · 3 MESES</div>
+        <h3>Calidad y paros de producción</h3>
+        <p>Corridas, unidades producidas y defectuosas, y minutos de paro por línea y turno, con clasificación de calidad en tres niveles.</p>
+        <div class="meta">Matriz · barras 100 % apiladas · columnas agrupadas</div>
+        <a class="more" href="proyectos/powerbi/D2-MA-Calidad-y-Paros-3M-NCardona.pbix" download>Descargar .pbix →</a>
+      </div>
+      <div class="card">
+        <div class="code">D3 · MARZO</div>
+        <h3>Informe de producción mensual</h3>
+        <p>Primer informe de varias páginas (Producción, Calidad, Paros y Costo) a partir de datos limpiados en Power Query, con navegación entre páginas.</p>
+        <div class="meta">Power Query · navegador de páginas · formato condicional</div>
+        <a class="more" href="proyectos/powerbi/D3-MA-Informe-Produccion-Marzo-NCardona.pbix" download>Descargar .pbix →</a>
+      </div>
+      <div class="card">
+        <div class="code">D4 · 3 MESES</div>
+        <h3>Informe de producción trimestral</h3>
+        <p>Consolida tres meses de datos. Identifica los turnos problemáticos (más de 3 % de defectuosas y más de 30 min de paro) y los cinco productos con más defectos y mayor costo.</p>
+        <div class="meta">Columnas calculadas · Top N · análisis por turno</div>
+        <a class="more" href="proyectos/powerbi/D4-MA-Informe-Produccion-3M-NCardona.pbix" download>Descargar .pbix →</a>
+      </div>
+      <div class="card">
+        <div class="code">D5 · DAX</div>
+        <h3>Medidas DAX e indicadores</h3>
+        <p>Medidas para % de defectuosas, minutos de paro por cada mil unidades, registros que cumplen la meta, estado del KPI y turnos problemáticos.</p>
+        <div class="meta">CALCULATE · DIVIDE · KPIs con semáforo</div>
+        <a class="more" href="proyectos/powerbi/D5-MA-Informe-DAX-NCardona.pbix" download>Descargar .pbix →</a>
+      </div>
+      <div class="card">
+        <div class="code">D6 · DASHBOARD FINAL</div>
+        <h3>Dashboard ejecutivo y publicación</h3>
+        <p>Dashboard de una página con conclusiones: las líneas 2 y 3 no cumplen la meta en los turnos tarde y noche, y el cambio de formato y las fallas mecánicas son las principales causas de paro.</p>
+        <div class="meta">Storytelling · línea de meta · publicación en Power BI Service</div>
+        <a class="more" href="proyectos/powerbi/D6-MA-Dashboard-y-Publicacion-NCardona.pbix" download>Descargar .pbix →</a>
+      </div>
+    </div>
+
+    <div class="subhead">Excel</div>
+    <div class="grid">
+      <div class="card">
+        <div class="code">TALLER 1</div>
+        <h3>Limpieza y análisis de datos de producción</h3>
+        <p>Depuración de una base "sucia" de producción, cruce con el catálogo de productos, cálculo de días de entrega y desvíos, y resúmenes por ciudad, mes y calidad.</p>
+        <div class="meta">Fórmulas de búsqueda · fechas · tablas dinámicas</div>
+        <a class="more" href="proyectos/excel/NCardona-TallerExcel1.xlsx" download>Descargar .xlsx →</a>
+      </div>
+      <div class="card">
+        <div class="code">CONSOLIDADO</div>
+        <h3>Consolidado trimestral de Metalúrgica Andina</h3>
+        <p>Base unificada de tres meses: unos 290 registros de producción y 168 pedidos, lista para usar como fuente de los dashboards de Power BI.</p>
+        <div class="meta">Consolidación · estandarización de columnas</div>
+        <a class="more" href="proyectos/excel/MetalurgicaAndina_NCardona_Consolidado3Meses.xlsx" download>Descargar .xlsx →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competencias">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Competencias</div>
+      <h2>Del dato crudo a la decisión</h2>
+    </div>
+    <div class="skills">
+      <div class="skill"><div class="n">01</div><h3>Preparación de datos</h3><p>Power Query: tipos de datos, configuración regional, valores atípicos, combinación y anexado de tablas.</p></div>
+      <div class="skill"><div class="n">02</div><h3>Modelado</h3><p>Esquema estrella, tablas de hechos y dimensiones, relaciones 1:* y tabla calendario.</p></div>
+      <div class="skill"><div class="n">03</div><h3>DAX</h3><p>Medidas de margen, inteligencia de tiempo (YTD, año anterior), KPIs y escenarios What-If.</p></div>
+      <div class="skill"><div class="n">04</div><h3>Visualización</h3><p>Dashboards ejecutivos con KPIs, navegación, marcadores, tooltips y hallazgos escritos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="certificaciones" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Certificaciones</div>
+      <h2>Formación certificada</h2>
+      <p>Cursos completados en DataCamp. Haz clic en cualquiera para abrir el certificado.</p>
+    </div>
+    <div class="certs">
+      <a class="cert" href="certificados/Data_Modeling_Datacamp_NCardona_Oct2026.pdf" target="_blank" rel="noopener">
+        <img src="assets/certs/Data_Modeling_Datacamp_NCardona_Oct2026.png" alt="Certificado Data Modeling in Power BI">
+        <div class="info"><h3>Data Modeling in Power BI</h3><div class="d">DataCamp · nov 2026 · 3 h</div></div>
+      </a>
+      <a class="cert" href="certificados/Data_Preparation_Datacamp_NCardona_Oct2026.pdf" target="_blank" rel="noopener">
+        <img src="assets/certs/Data_Preparation_Datacamp_NCardona_Oct2026.png" alt="Certificado Data Preparation in Power BI">
+        <div class="info"><h3>Data Preparation in Power BI</h3><div class="d">DataCamp · nov 2026 · 3 h</div></div>
+      </a>
+      <a class="cert" href="certificados/Data_Visualization_Datacamp_NCardona_Oct2026.pdf" target="_blank" rel="noopener">
+        <img src="assets/certs/Data_Visualization_Datacamp_NCardona_Oct2026.png" alt="Certificado Data Visualization in Power BI">
+        <div class="info"><h3>Data Visualization in Power BI</h3><div class="d">DataCamp · oct 2026 · 3 h</div></div>
+      </a>
+      <a class="cert" href="certificados/Introduction_To_PowerBI_NCardona_Dec2024.pdf" target="_blank" rel="noopener">
+        <img src="assets/certs/Introduction_To_PowerBI_NCardona_Dec2024.png" alt="Certificado Introduction to Power BI">
+        <div class="info"><h3>Introduction to Power BI</h3><div class="d">DataCamp · dic 2024 · 4 h</div></div>
+      </a>
+      <a class="cert" href="certificados/Data_Preparation_Datacamp_NCardona_Sep2024.pdf" target="_blank" rel="noopener">
+        <img src="assets/certs/Data_Preparation_Datacamp_NCardona_Sep2024.png" alt="Certificado Data Preparation in Excel">
+        <div class="info"><h3>Data Preparation in Excel</h3><div class="d">DataCamp · sep 2024 · 3 h</div></div>
+      </a>
+      <a class="cert" href="certificados/Introduction_to_Excel_NCardona_Aug2024.pdf" target="_blank" rel="noopener">
+        <img src="assets/certs/Introduction_to_Excel_NCardona_Aug2024.png" alt="Certificado Introduction to Excel">
+        <div class="info"><h3>Introduction to Excel</h3><div class="d">DataCamp · ago 2024 · 4 h</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="trayectoria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Trayectoria</div>
+      <h2>Ruta de aprendizaje</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl">
+        <div><div class="y">AGO 2024</div><h4>Fundamentos de Excel</h4><p>Fórmulas, formato y organización de datos.</p></div>
+        <div><div class="y">SEP 2024</div><h4>Preparación en Excel</h4><p>Limpieza y transformación de datos.</p></div>
+        <div><div class="y">DIC 2024</div><h4>Introducción a Power BI</h4><p>Primeros reportes e interfaz.</p></div>
+        <div><div class="y">2026</div><h4>IIN2002 · USFQ</h4><p>Serie Metalúrgica Andina, de D1 a D6.</p></div>
+        <div><div class="y">OCT–DIC 2026</div><h4>Especialización en Power BI</h4><p>Visualización, preparación y modelado, y el proyecto final Bicicletas Patito.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Nhain Cardona</b><br>Portafolio de analítica de datos · Power BI y Excel</div>
+    <div>IIN2002 Analítica y Power BI · Universidad San Francisco de Quito · 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
