@@ -104,14 +104,34 @@ section.alt{background:var(--paper)}
 .skill h3{font-size:17px;color:var(--navy);margin:8px 0;font-weight:600}
 .skill p{font-size:14px;color:var(--slate)}
 
-/* Certificates */
-.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.cert{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;transition:.18s;display:block}
-.cert:hover{box-shadow:0 10px 28px -16px rgba(11,31,58,.35);transform:translateY(-2px)}
-.cert img{width:100%;display:block;aspect-ratio:750/433;object-fit:cover;border-bottom:1px solid var(--line)}
-.cert .info{padding:16px 18px}
-.cert h3{font-size:15.5px;color:var(--navy);font-weight:600}
-.cert .d{font-size:12.5px;color:var(--slate);margin-top:3px}
+<!-- CERTIFICADOS -->
+<div class="certs">
+
+    <!-- Certificado 1 -->
+    <a class="cert" href="certificados/certificado1.pdf" target="_blank" rel="noopener noreferrer">
+        <div class="info">
+            <h3>Certificado 1</h3>
+            <p class="d">📄 Haz clic para ver el certificado</p>
+        </div>
+    </a>
+
+    <!-- Certificado 2 -->
+    <a class="cert" href="certificados/certificado2.pdf" target="_blank" rel="noopener noreferrer">
+        <div class="info">
+            <h3>Certificado 2</h3>
+            <p class="d">📄 Haz clic para ver el certificado</p>
+        </div>
+    </a>
+
+    <!-- Certificado 3 -->
+    <a class="cert" href="certificados/certificado3.pdf" target="_blank" rel="noopener noreferrer">
+        <div class="info">
+            <h3>Certificado 3</h3>
+            <p class="d">📄 Haz clic para ver el certificado</p>
+        </div>
+    </a>
+
+</div>
 
 /* Timeline */
 .timeline{position:relative;margin-top:8px}
